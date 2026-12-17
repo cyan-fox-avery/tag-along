@@ -270,6 +270,23 @@ body { overflow-x: clip; }
   /* v1.4.0: Avery — count tabs keep the column stack on phones too:
      count on top, icon on its own row, label below (Collection, Achievements). */
   .dive-scene { top: 160px; }
+  /* v2.7.16: phone polish. The fixed version pill sat on the title, then
+     on the Map tab once you scrolled, and even on top of the tag card. On
+     phones it now lives in the header's corner and scrolls away with it. */
+  .build-tag {
+    position: absolute; top: 3px; right: 6px; z-index: 3;
+    font-size: 9px; padding: 1px 6px;
+  }
+  /* v2.7.16: compact planner. Each pick's emoji sits beside its dropdown
+     instead of on its own row, so Launch is about a screen higher. */
+  #planner .field {
+    display: grid; grid-template-columns: 1fr 34px; align-items: center;
+    column-gap: 8px; margin: 8px 0;
+  }
+  #planner .field > span { grid-column: 1 / -1; }
+  #planner .field .pick-visual {
+    margin-top: 0; min-height: 0; font-size: 24px; text-align: center;
+  }
 }
 /* v1.5.16: grid(8) now inherited from the base .tabs rule — these queries
    only tune gap, type size, and label truncation. */
@@ -508,7 +525,7 @@ select option:disabled { color: #7a8a9e; }
   top: 14%; height: 150px; opacity: 0.7;
 }
 .dive-scene.porthole .pw-far .pw-tile {
-  background-image: url(assets/porthole/drafts/porthole_wave_far_draft.png);
+  background-image: url(assets/porthole/porthole_wave_far.webp);
 }
 /* v1.5.1: pronounced depth gradient — far slowest, near clearly fastest.
    far: 38s, mid: 26s, near: 16s. Faster overall than v1.4.18, near is 2.4x far. */
@@ -527,7 +544,7 @@ select option:disabled { color: #7a8a9e; }
   top: 20%; height: 175px; opacity: 0.85;
 }
 .dive-scene.porthole .pw-mid .pw-tile {
-  background-image: url(assets/porthole/drafts/porthole_wave_mid_draft.png);
+  background-image: url(assets/porthole/porthole_wave_mid.webp);
 }
 .dive-scene.porthole .pw-mid .pw-orbit {
   animation: pw-orbit-mid 26s linear infinite;
@@ -539,7 +556,7 @@ select option:disabled { color: #7a8a9e; }
   top: 24%; height: 210px;
 }
 .dive-scene.porthole .pw-near .pw-tile {
-  background-image: url(assets/porthole/drafts/porthole_wave_near_draft.png);
+  background-image: url(assets/porthole/porthole_wave_near.webp);
 }
 .dive-scene.porthole .pw-near .pw-orbit {
   animation: pw-orbit-near 16s linear infinite;
@@ -603,7 +620,7 @@ select option:disabled { color: #7a8a9e; }
 .dive-scene.porthole .porthole-spray {
   position: absolute; z-index: 4; pointer-events: none;
   width: 320px; height: 320px; opacity: 0;
-  background: url(assets/porthole/drafts/porthole_glass_splash_draft.png)
+  background: url(assets/porthole/porthole_glass_splash.webp)
     center / contain no-repeat;
   will-change: transform, opacity;
 }

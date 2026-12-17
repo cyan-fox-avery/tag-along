@@ -5,7 +5,7 @@
 "use strict";
 
 /* Build number — shown in the top corner of the page. Bump every release. */
-const VERSION = "v2.7.15-beta";
+const VERSION = "v2.7.16-beta";
 
 /* v1.4.2: standard IUCN Red List category abbreviations for the compact
    field-guide pills. Full category names appear in expanded entries. */
@@ -20,6 +20,9 @@ const IUCN_ABBR = {
 
 /* v0.22.0: "What's new?" — shown once per version update. */
 const WHATS_NEW = {
+  "v2.7.16-beta": [
+    "📱 <strong>Phone polish.</strong> The version badge no longer sits on top of the tabs or your tag card, the expedition planner is shorter so Launch is close at hand, the boat-window waves load about four times faster, and Tag Along now has its own shark icon when you add it to your Home Screen.",
+  ],
   "v2.7.15-beta": [
     "🔧 <strong>Final English fixes.</strong> The Archive tour no longer claims its photos show your exact tagged sharks — they show animals of the same species, plus documented scientific illustrations. Sea conditions no longer narrate a chum slick on trips that never used chum, and the warm-water line no longer assumes bait on board — plankton trips read right too. Greenland, velvetbelly, and megamouth wording corrected to the science: regional eye-parasite rates with the glow lure unproven, Vulnerable instead of Least Concern, and reflection instead of glow. And Sarah's method hint finally fires when your approach doesn't match the shark.",
   ],
