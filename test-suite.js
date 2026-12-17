@@ -38,7 +38,13 @@ code += `
 ;(function tests(){
   const out = [];
   const ok = (name, cond) => out.push((cond ? 'PASS' : 'FAIL') + ' ' + name);
-  ok('version v2.7.15-beta', VERSION === 'v2.7.15-beta');
+  ok('version v2.7.16-beta', VERSION === 'v2.7.16-beta');
+  ok('v2.7.16: whats-new entry', Array.isArray(WHATS_NEW['v2.7.16-beta']) && WHATS_NEW['v2.7.16-beta'].length === 1);
+  ok('v2.7.16: version pill scrolls away on phones', /@media \\(max-width: 559px\\)[\\s\\S]*?\\.build-tag \\{[^}]*position: absolute/.test(cssCode));
+  ok('v2.7.16: compact planner on phones', /#planner \\.field \\{[^}]*display: grid/.test(cssCode));
+  ok('v2.7.16: home-screen icon, favicon and link preview', /rel="apple-touch-icon"/.test(htmlCode) && /rel="icon"/.test(htmlCode) && /property="og:image"/.test(htmlCode)
+    && fs.existsSync(path.join(DIR, 'assets/apple-touch-icon.png')) && fs.existsSync(path.join(DIR, 'assets/og-card.png')));
+  ok('v2.7.16: porthole art ships as webp', ['wave_far','wave_mid','wave_near','glass_splash'].every(n => fs.existsSync(path.join(DIR, 'assets/porthole/porthole_' + n + '.webp'))));
   ok('whats-new has v2.5.4 entry', Array.isArray(WHATS_NEW['v2.5.4-beta']) && WHATS_NEW['v2.5.4-beta'].length === 1);
   ok('whats-new has v2.5.6 entry', Array.isArray(WHATS_NEW['v2.5.6-beta']) && WHATS_NEW['v2.5.6-beta'].length === 2);
   ok('whats-new has v2.5.5 entry', Array.isArray(WHATS_NEW['v2.5.5-beta']) && WHATS_NEW['v2.5.5-beta'].length === 1);
@@ -3391,8 +3397,8 @@ code += `
   ok('porthole no longer underwater-style', !/class="porthole-shafts"/.test(htmlCode) && !/class="porthole-bubbles"/.test(htmlCode));
   ok('diveView not hidden by default', !/id="diveView" class="dive-view hidden"/.test(htmlCode));
   ok('porthole CSS exists', /\\.dive-scene\\.porthole/.test(cssCode));
-  ok('porthole uses wave art assets', /porthole_wave_far_draft\.png/.test(cssCode) && /porthole_wave_mid_draft\.png/.test(cssCode) && /porthole_wave_near_draft\.png/.test(cssCode));
-  ok('porthole uses splash art asset', /porthole_glass_splash_draft\.png/.test(cssCode));
+  ok('porthole uses wave art assets', /porthole_wave_far\.webp/.test(cssCode) && /porthole_wave_mid\.webp/.test(cssCode) && /porthole_wave_near\.webp/.test(cssCode));
+  ok('porthole uses splash art asset', /porthole_glass_splash\.webp/.test(cssCode));
   ok('porthole has orbital keyframes', /@keyframes\\s+pw-orbit-far/.test(cssCode) && /@keyframes\\s+pw-orbit-mid/.test(cssCode) && /@keyframes\\s+pw-orbit-near/.test(cssCode));
   ok('porthole far orbit is a true smooth ellipse (split sinusoidal axes)', /@keyframes\\s+pw-orbit-far-x[\\s\\S]*?translateX\\(-30px\\)/.test(cssCode) && /@keyframes\\s+pw-orbit-far-y[\\s\\S]*?translateY\\(-8px\\)/.test(cssCode));
   ok('porthole mid/near orbits keep 8-stop ellipses', /@keyframes\\s+pw-orbit-mid[\\s\\S]*?12\\.5%[\\s\\S]*?87\\.5%/.test(cssCode) && /@keyframes\\s+pw-orbit-near[\\s\\S]*?12\\.5%/.test(cssCode));
